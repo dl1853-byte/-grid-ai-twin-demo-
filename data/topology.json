@@ -1,0 +1,29 @@
+{
+  "nodes": [
+    {"id":"HYDRO_GX_01","name":"桂西梯级水电站 A","type":"hydro","area":"C-山区能源区","lat":24.81,"lon":107.55,"capacity_mw":120},
+    {"id":"HYDRO_GX_02","name":"桂西梯级水电站 B","type":"hydro","area":"C-山区能源区","lat":24.24,"lon":108.06,"capacity_mw":105},
+    {"id":"WIND_COAST_01","name":"沿海风电场","type":"wind","area":"C-新能源区","lat":21.88,"lon":112.38,"capacity_mw":180},
+    {"id":"BESS_SZ_01","name":"深圳东部储能站","type":"storage","area":"A-城市负荷区","lat":22.64,"lon":114.31,"capacity_mw":80},
+    {"id":"THERMAL_GD_01","name":"粤东火电厂","type":"thermal","area":"A-城市负荷区","lat":23.27,"lon":116.72,"capacity_mw":420},
+    {"id":"CITY_A","name":"A区-城市商业居民负荷中心","type":"load","area":"A-城市负荷区","lat":23.13,"lon":113.27,"capacity_mw":320},
+    {"id":"INDUSTRIAL_B","name":"B区-24小时工业园","type":"load","area":"B-工业刚性负荷区","lat":22.72,"lon":114.35,"capacity_mw":190},
+    {"id":"DATA_CENTER_B","name":"B区-数据中心","type":"load","area":"B-工业刚性负荷区","lat":22.91,"lon":114.02,"capacity_mw":90},
+    {"id":"RURAL_C","name":"C区-山区乡镇负荷","type":"load","area":"C-山区能源区","lat":24.49,"lon":108.56,"capacity_mw":80},
+    {"id":"SUB_500_A","name":"500kV 珠三角主变电站","type":"substation","area":"A-城市负荷区","lat":23.05,"lon":113.74,"capacity_mw":760},
+    {"id":"SUB_220_B","name":"220kV 工业园变电站","type":"substation","area":"B-工业刚性负荷区","lat":22.81,"lon":114.18,"capacity_mw":380},
+    {"id":"SUB_500_C","name":"500kV 西电东送汇集站","type":"substation","area":"C-山区能源区","lat":24.08,"lon":108.81,"capacity_mw":620}
+  ],
+  "lines": [
+    {"id":"L_C_A_500_01","from":"SUB_500_C","to":"SUB_500_A","voltage_kv":500,"capacity_mw":560,"length_km":410},
+    {"id":"L_C_A_500_02","from":"HYDRO_GX_01","to":"SUB_500_C","voltage_kv":500,"capacity_mw":180,"length_km":86},
+    {"id":"L_C_A_220_01","from":"HYDRO_GX_02","to":"SUB_500_C","voltage_kv":220,"capacity_mw":140,"length_km":73},
+    {"id":"L_W_A_220_01","from":"WIND_COAST_01","to":"SUB_500_A","voltage_kv":220,"capacity_mw":180,"length_km":205},
+    {"id":"L_A_CITY_220_01","from":"SUB_500_A","to":"CITY_A","voltage_kv":220,"capacity_mw":360,"length_km":46},
+    {"id":"L_A_B_220_01","from":"SUB_500_A","to":"SUB_220_B","voltage_kv":220,"capacity_mw":260,"length_km":72},
+    {"id":"L_B_IND_110_01","from":"SUB_220_B","to":"INDUSTRIAL_B","voltage_kv":110,"capacity_mw":210,"length_km":18},
+    {"id":"L_B_DC_110_01","from":"SUB_220_B","to":"DATA_CENTER_B","voltage_kv":110,"capacity_mw":120,"length_km":15},
+    {"id":"L_A_BESS_110_01","from":"BESS_SZ_01","to":"SUB_220_B","voltage_kv":110,"capacity_mw":90,"length_km":22},
+    {"id":"L_TH_A_500_01","from":"THERMAL_GD_01","to":"SUB_500_A","voltage_kv":500,"capacity_mw":420,"length_km":164},
+    {"id":"L_C_RURAL_110_01","from":"SUB_500_C","to":"RURAL_C","voltage_kv":110,"capacity_mw":90,"length_km":64}
+  ]
+}
